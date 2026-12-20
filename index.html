@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CV - Julia Pratama</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-theme="navy">
+  <!-- Toolbar Kontrol (Hanya tampil di layar, otomatis tersembunyi saat dicetak / PDF) -->
+  <header class="toolbar no-print" aria-label="Kontrol CV">
+    <div class="toolbar-brand">
+      <span class="toolbar-dot" aria-hidden="true"></span>
+      <span>Pratinjau CV Siap Cetak A4</span>
+    </div>
+
+    <div class="toolbar-actions">
+      <div class="theme-picker" role="group" aria-label="Pilih tema warna">
+        <button type="button" class="theme-swatch is-active" data-theme-btn="navy" title="Navy Elegan" aria-label="Tema Navy"></button>
+        <button type="button" class="theme-swatch" data-theme-btn="emerald" title="Emerald Profesional" aria-label="Tema Emerald"></button>
+        <button type="button" class="theme-swatch" data-theme-btn="burgundy" title="Burgundy Klasik" aria-label="Tema Burgundy"></button>
+        <button type="button" class="theme-swatch" data-theme-btn="charcoal" title="Charcoal Minimalis" aria-label="Tema Charcoal"></button>
+      </div>
+
+      <span class="toolbar-divider" aria-hidden="true"></span>
+
+      <button type="button" class="btn btn-ghost" id="togglePhotoBtn" aria-pressed="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3" /><circle cx="9" cy="9" r="2" /><path d="M21 15l-5-5L5 21" /></svg>
+        <span>Foto</span>
+      </button>
+
+      <label class="btn btn-ghost btn-file" id="uploadPhotoLabel" title="Ganti foto profil">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0l-4 4m4-4l4 4" /><path d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2" /></svg>
+        <span>Ganti Foto</span>
+        <input type="file" id="photoInput" accept="image/*" hidden />
+      </label>
+
+      <button type="button" class="btn btn-ghost" id="toggleEditBtn" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9" /><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4L16.5 3.5z" /></svg>
+        <span>Edit Teks</span>
+      </button>
+
+      <button type="button" class="btn btn-ghost" id="resetBtn" title="Kembalikan ke data awal di data.js" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 109-9 9.75 9.75 0 00-6.74 2.74L3 8" /><path d="M3 3v5h5" /></svg>
+        <span>Reset</span>
+      </button>
+
+      <button type="button" class="btn btn-primary" id="printBtn">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V2h12v7" /><path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2" /><rect x="6" y="14" width="12" height="8" /></svg>
+        <span>Cetak / Simpan PDF</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Banner info saat mode edit aktif -->
+  <div class="edit-banner no-print" id="editBanner" hidden>
+    Mode edit aktif — klik langsung teks mana pun di CV untuk mengubahnya. Perubahan teks sementara berlaku untuk sesi ini; untuk menyimpan permanen, perbarui file <code>data.js</code>.
+  </div>
+
+  <!-- Lembar A4 Utama -->
+  <main class="page-wrapper">
+    <article class="cv-sheet" id="cvSheet">
+      <div class="accent-bar" aria-hidden="true"></div>
+
+      <!-- Bagian Header CV -->
+      <section class="cv-header">
+        <div class="identity">
+          <div class="avatar" id="avatarContainer" aria-hidden="true">
+            <span class="avatar-initials" id="avatarInitials">JP</span>
+            <img id="avatarImage" alt="Foto profil" hidden />
+          </div>
+
+          <div class="identity-text">
+            <h1 class="full-name" id="fullName"></h1>
+            <p class="role-title" id="roleTitle"></p>
+            <p class="tagline" id="tagline"></p>
+          </div>
+        </div>
+
+        <ul class="contact-list" id="contactList" aria-label="Informasi kontak"></ul>
+      </section>
+
+      <!-- Isi Utama 2 Kolom -->
+      <div class="cv-body">
+        <!-- Kolom Utama (Kiri) -->
+        <div class="main-col">
+          <section class="section" id="summarySection">
+            <h2 class="section-title">Profil Profesional</h2>
+            <p class="summary-text" id="summaryText"></p>
+          </section>
+
+          <section class="section" id="experienceSection">
+            <h2 class="section-title">Pengalaman Kerja</h2>
+            <div class="timeline" id="experienceList"></div>
+          </section>
+
+          <section class="section" id="projectsSection">
+            <h2 class="section-title">Proyek Pilihan</h2>
+            <div class="project-list" id="projectList"></div>
+          </section>
+
+          <section class="section" id="educationSection">
+            <h2 class="section-title">Pendidikan</h2>
+            <div class="edu-list" id="educationList"></div>
+          </section>
+        </div>
+
+        <!-- Kolom Sidebar (Kanan) -->
+        <aside class="side-col">
+          <section class="side-section" id="skillsSection">
+            <h2 class="section-title">Keahlian</h2>
+            <div id="skillsContainer"></div>
+          </section>
+
+          <section class="side-section" id="languagesSection">
+            <h2 class="section-title">Bahasa</h2>
+            <ul class="lang-list" id="languagesList"></ul>
+          </section>
+
+          <section class="side-section" id="certsSection">
+            <h2 class="section-title">Sertifikasi</h2>
+            <ul class="compact-list" id="certsList"></ul>
+          </section>
+
+          <section class="side-section" id="achievementsSection">
+            <h2 class="section-title">Penghargaan &amp; Organisasi</h2>
+            <ul class="compact-list" id="achievementsList"></ul>
+          </section>
+        </aside>
+      </div>
+    </article>
+
+    <p class="screen-hint no-print">
+      Tip cetak PDF: Saat jendela cetak terbuka, pilih tujuan <strong>Save as PDF</strong>, ukuran kertas <strong>A4</strong>, margin <strong>None / Default</strong>, dan aktifkan <strong>Background graphics</strong> agar warna aksen tercetak rapi. Edit data permanen di file <code>data.js</code>.
+    </p>
+  </main>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
